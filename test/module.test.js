@@ -130,7 +130,7 @@ test('presets only reference defined actions and feedbacks', () => {
 	const feedbacks = getFeedbackDefinitions({ state: {} })
 	for (const preset of Object.values(getPresetDefinitions())) {
 		for (const step of preset.steps) {
-			for (const set of [step.down || [], step.up || []]) {
+			for (const set of Object.values(step)) {
 				for (const a of set) assert.ok(actions[a.actionId], `action ${a.actionId} exists`)
 			}
 		}
@@ -161,4 +161,14 @@ test('getSessionConfig prefers an explicit password over LAN1 derivation', () =>
 		config: { bmcHost: '10.41.98.252', lan1Ip: '10.31.98.252', ipmiPass: 'CustomSecret' },
 	})
 	assert.equal(cfg.password, 'CustomSecret')
+})
+
+test('destructive presets only act after a long press', () => {
+	const presets = getPresetDefinitions()
+	for (const presetId of ['ipmi_soft_shutdown', 'ipmi_hard_reset', 'ipmi_power_down']) {
+		const [step] = presets[presetId].steps
+		assert.deepEqual(step.down, [], presetId)
+		assert.deepEqual(step.up, [], presetId)
+		assert.equal(step[2000].length, 1, presetId)
+	}
 })
