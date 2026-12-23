@@ -39,7 +39,13 @@ function makeHarness() {
 	h.setFeedbackDefinitions = (d) => (h._cap.feedbacks = d)
 	h.setVariableDefinitions = (d) => (h._cap.varDefs = d)
 	h.setVariableValues = (v) => Object.assign(h._cap.vars, v)
-	h.setPresetDefinitions = (d) => (h._cap.presets = d)
+	h.setPresetDefinitions = (structure, presets) => {
+		assert.deepEqual(
+			structure.flatMap((section) => section.definitions),
+			Object.keys(presets),
+		)
+		h._cap.presets = presets
+	}
 	h.checkFeedbacks = (...ids) => h._cap.feedbackChecks.push(...ids)
 	return h
 }

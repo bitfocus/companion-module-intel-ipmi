@@ -36,7 +36,8 @@ class IpmiInstance extends InstanceBase {
 		this.setActionDefinitions(getActionDefinitions(this))
 		this.setFeedbackDefinitions(getFeedbackDefinitions(this))
 		this.setVariableDefinitions(getVariableDefinitions())
-		this.setPresetDefinitions(getPresetDefinitions())
+		const presets = getPresetDefinitions()
+		this.setPresetDefinitions([{ id: 'ipmi_power', name: 'IPMI Power', definitions: Object.keys(presets) }], presets)
 
 		this.setVariableValues({ ipmi_power_state: 'unknown', ipmi_reachable: 'false' })
 
